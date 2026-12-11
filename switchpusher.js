@@ -79,4 +79,4 @@ async function cycle() {
 
 setInterval(async () => {
     await cycle();
-}, 5000);
+}, 30000);
