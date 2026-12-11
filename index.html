@@ -1,0 +1,92 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ntfyKit || Néártsua</title>
+    <link href="./style.css" rel="stylesheet" type="text/css" media="all">
+</head>
+
+<body>
+    <div class="container">
+        <a href="/"><img class="icon" src="./compass-rose-white.png"></a>
+        <!-- Main -->
+        <div class="flex-item" id="info1">
+            <div>
+                <div class="header"><b>PluralKit Fronters ntfy Pusher</b></div>
+                <div class="text margin20">
+                    <h2>How to use:</h2>
+                    <ul>
+                        <li>Create a ntfy subscription</li>
+                        <ul>
+                            <li>Go to <a href="https://ntfy.sh/app">https://ntfy.sh/app</a></li>
+                            <li>Create a free account (optional)</li>
+                            <li>Click "Subscribe to a topic" and give it a name (make it super super unique so nobody
+                                guesses it or duplicates it on accident!)</li>
+                            <li>Copy its URL - that should look something like this:
+                                <code>https://ntfy.sh/Qu4zMvKbZdy8DXMs</code>
+                            </li>
+                            <li><i>Advanced: if you have your own ntfy server, you can put a custom one instead! Token
+                                    authentication is not currently available, though.</i></li>
+                        </ul>
+                        <li>Fill out the form below</li>
+                        <li>Share the ntfy URL with anyone who wants to get notifications! (Will work in browsers, on
+                            phones
+                            with the ntfy iOS or Android app, or as a PWA, etc.)</li>
+                    </ul>
+                    <div class="margin20">To remove, put in your PluralKit ID and your PluralKit token and click
+                        "Remove." (This is
+                        permanent and you will need to re-submit if you want another one.)
+                    </div>
+                    <details>
+                        <summary style="cursor: pointer;">More details</summary>
+                        <br>
+                        Originally this was actually an RSS feed generator, but that isn't really rapid enough to be
+                        useful, so I rewrote it to use ntfy instead!
+                        <br><br>
+                        There is a script on this server that runs every minute or so, and
+                        runs through each entry, pulls the current PluralKit fronter ID, and compares it to the previous
+                        fronter ID. If they're different, it pushes the fronter's display name to the ntfy URL.
+                        <br><br>
+                        Data stored: 5- or 6-letter PK ID, 5- or 6-letter ID of the last fronter, and ntfy URL. This
+                        pusher does not obtain any data that is not public already (so you'll need to have at least
+                        "current fronters" public in PluralKit's settings).
+                        <br><br>
+                        PluralKit tokens are <i>NOT</i> stored and are only used to authenticate with PluralKit itself a
+                        single time when registering,
+                        so that people cannot create a notification stream for other people without them knowing.
+                    </details>
+                </div>
+            </div>
+        </div>
+        <div class="flex-item" id="info1">
+            <form class="flexbox margin20" action='feeds/updatefeed.php' method='post' enctype='multipart/form-data'>
+                <div class="text margin20 grid">
+                    <div class="griditem">PluralKit ID</div>
+                    <input class="textfield" type='text' id="systemid" name="systemid" value="" pattern="[a-zA-Z]+"
+                        maxlength="6" placeholder="5- or 6-letter ID" required>
+                </div>
+                <div class="text margin20 grid">
+                    <div class="griditem">PluralKit Token</div>
+                    <input class="textfield" type='password' id="auth" name="auth" value="" maxlength="70"
+                        placeholder="from pk;token on Discord" required>
+                </div>
+                <div class="text margin20 grid">
+                    <div class="griditem">ntfy URL</div>
+                    <input class="textfield" type='password' id="ntfy" name="ntfy" value="" maxlength="70"
+                        placeholder="https://ntfy.sh/...">
+                </div>
+                <div class="margin20">
+                    <input class='button' type='submit' name="action" value='Create'>
+                    <input class='button' type='submit' name="action" value='Remove'>
+                </div>
+            </form>
+        </div>
+        <div class="footer">
+            <hr>
+            <a href="https://household.neartsua.me/">made and hosted by Neartsua</a><br>
+            @neartsua:matrix.org [matrix]<br>
+            household @ neartsua.me
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,139 @@
+:root {
+    --overlay-color: #1b3554;
+}
+
+body {
+    background-image: radial-gradient(circle, #090f19 0%, #162740 100%);
+    color: rgb(212, 212, 212);
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+    padding-top: 75px;
+}
+
+@media (min-width: 769px) {
+    .header {
+        font-size: 30px;
+    }
+
+    .emphasis {
+        font-size: 25px;
+        font-weight: 600;
+    }
+
+    .text {
+        font-size: 22px;
+    }
+
+    .flex-bar {
+        padding: 10px;
+        width: 70%;
+        height: 20px;
+        text-align: center;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        position: relative;
+    }
+}
+
+.flex-item {
+    padding: 10px;
+    margin: 10px;
+    width: 70%;
+    text-align: center;
+    border-radius: 10px;
+    background-color: var(--overlay-color);
+    border: 1px solid rgba(197, 197, 197, 0.5);
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding-left: 0px;
+    }
+
+    .emphasis {
+        font-weight: 600;
+    }
+}
+
+.icon {
+    height: 90px;
+    margin-top: -60px;
+    margin-right: 20px;
+    margin-left: 20px;
+}
+
+.button {
+    margin: 5px;
+    padding: 5px;
+    background-color: #cecfc7;
+    border: 1px solid var(--overlay-color);
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.button:hover {
+    background-color: rgb(156, 156, 156);
+    transition: 0.2s;
+}
+
+a {
+    text-decoration: underline;
+    color: white;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+#info2 {
+    display: none;
+}
+
+.margin20 {
+    margin: 20px;
+}
+
+.footer {
+    font-size: 15px;
+    text-align: center;
+}
+
+.text {
+    text-align: left;
+    font-size: 25px;
+}
+
+
+
+.text li {
+    margin: 15px 0px;
+}
+
+.grid {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+}
+
+.griditem {
+    width: 20%;
+}
+
+h3 {
+    margin-bottom: 10px;
+}
+
+.textfield {
+    width: 300px;
+    font-size: large;
+}
