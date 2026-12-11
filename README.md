@@ -1,19 +1,22 @@
-# RSSKit | PluralKit Fronters RSS Feed Generator
+# ntfyKit | PluralKit Fronters ntfy Pusher
 
-So friends can use RSS feeds to see who's fronting!
+## How to use
+- Create a ntfy subscription
+  - Go to https://ntfy.sh/app
+  - Create a free account (optional)
+  - Click "Subscribe to a topic" and give it a name (make it super super unique so nobody guesses it or duplicates it on accident!)
+  - Copy its URL - that should look something like this: `https://ntfy.sh/Qu4zMvKbZdy8DXMs`
+  - *If you have your own ntfy server, you can put that in instead and it'll work fine too, so long as token authentication isn't necessary.*
+- Fill out the form at https://ntfykit.neartsua.me/
+- Share the ntfy URL with anyone who wants to get notifications! (Will work in browsers, on phones with the ntfy iOS or Android app, or as a PWA, etc.)
 
-*Transparently, I don't have a huge personal infrastructure and I am one\* person! You're welcome to try to host your own version, though. You'll need a MySQL database and a web server capable of hosting PHP files, and the (very simple) database structure is included in `data/rsskit.sql`.*
+To remove, put in your PluralKit ID and your PluralKit token and click "Remove." (This is permanent and you will need to re-submit if you want another one.) 
 
-You will need to submit your token for authorization to create a feed, but tokens are not saved and no private information can be retrieved from PluralKit in feeds.
-(With that said, you'll need the privacy for CURRENT FRONTER set to public.)
+## More info
+Originally this was actually an RSS feed generator, but that isn't really rapid enough to be useful, so I rewrote it to use ntfy instead!
 
-Tokens are only used to make sure the actual owner of the PluralKit system is the only one who can register an RSS feed for that system. The only data saved is an automatically-generated database entry ID, your 5-6 letter PK ID, and the day you created the feed.
+Once a PluralKit system is authenticated and registered, a JS script that runs every minute or so pulls the current PluralKit fronter ID and compares it to the previous fronter ID. If they're different, it pushes the fronter's display name to the ntfy URL.
 
-## Usage
-Input your 5- or 6-letter system ID and your token (run pk;token in Discord if you don't have it),
-then click Create. You will be directed to an XML RSS feed. Copy the URL and use whatever RSS feed reader you like!
+Data stored: 5- or 6-letter PluralKit system ID, 5- or 6-letter ID of the last fronter, and ntfy URL. That's all, and this pusher does not obtain any data that is not public already (so you'll need to have at least "current fronters" public in PluralKit's settings).
 
-If you want to remove your RSS feed, enter your system ID and token, and then click Remove instead.
-
-## URL
-If you lose your feed URL, it's always going to be `https://rsskit.neartsua.me/feeds/feed.php?id=[SYSTEMID]` where [SYSTEMID] is your 5- or 6-letter PluralKit ID. You can also resubmit with your ID and token if you want.
+PluralKit tokens are NOT stored and are only used to authenticate with PluralKit itself a single time when registering, so that people cannot create a notification stream for other people without them knowing.
